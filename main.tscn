@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Script" uid="uid://crtdv5djku0ij" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_0xm2m"]
+
+[node name="Main" type="Node2D"]
+position = Vector2(461, 206)
+script = ExtResource("1_ig7tw")
+
+[node name="Play" type="Button" parent="."]
+offset_right = 155.0
+offset_bottom = 67.0
+text = "Play"
+metadata/_edit_use_anchors_ = true
+
+[node name="Quit" type="Button" parent="."]
+offset_left = 1.0
+offset_top = 122.0
+offset_right = 156.0
+offset_bottom = 189.0
+text = "Quit"
+metadata/_edit_use_anchors_ = true
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(75, -111)
+texture = ExtResource("2_0xm2m")
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

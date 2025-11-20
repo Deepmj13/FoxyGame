@@ -1,0 +1,85 @@
+[gd_scene load_steps=16 format=3 uid="uid://dn7k0gktehxq8"]
+
+[ext_resource type="Texture2D" uid="uid://cf6hhjypblhp1" path="res://Sunny Land Collection Files/Assets/Characters/Players/Foxy/Sprites/idle/player-idle-1.png" id="1_5wa8t"]
+[ext_resource type="Script" uid="uid://bsdchtjltx8ym" path="res://Player/player.gd" id="1_p7tob"]
+[ext_resource type="Texture2D" uid="uid://b7pf2xaeo0srh" path="res://Sunny Land Collection Files/Assets/Characters/Players/Foxy/Sprites/idle/player-idle-2.png" id="2_p7tob"]
+[ext_resource type="Texture2D" uid="uid://rf6c8o065hqi" path="res://Sunny Land Collection Files/Assets/Characters/Players/Foxy/Sprites/idle/player-idle-3.png" id="3_dm7nj"]
+[ext_resource type="Texture2D" uid="uid://dgqesvtnagu1x" path="res://Sunny Land Collection Files/Assets/Characters/Players/Foxy/Sprites/idle/player-idle-4.png" id="4_3mea3"]
+[ext_resource type="Texture2D" uid="uid://blmkykcouifhg" path="res://Sunny Land Collection Files/Assets/Characters/Players/Foxy/Sprites/jump/player-jump-1.png" id="5_7v5gs"]
+[ext_resource type="Texture2D" uid="uid://cdjoquaxy7lm2" path="res://Sunny Land Collection Files/Assets/Characters/Players/Foxy/Sprites/jump/player-jump-2.png" id="6_8sa4y"]
+[ext_resource type="Texture2D" uid="uid://be055i4gw0xr1" path="res://Sunny Land Collection Files/Assets/Characters/Players/Foxy/Sprites/run/player-run-1.png" id="7_3nb2p"]
+[ext_resource type="Texture2D" uid="uid://bikeo8p8hwfc3" path="res://Sunny Land Collection Files/Assets/Characters/Players/Foxy/Sprites/run/player-run-2.png" id="8_d7xyo"]
+[ext_resource type="Texture2D" uid="uid://drw1x8cgyn8c" path="res://Sunny Land Collection Files/Assets/Characters/Players/Foxy/Sprites/run/player-run-3.png" id="9_evw08"]
+[ext_resource type="Texture2D" uid="uid://yfl7jaw2sl0i" path="res://Sunny Land Collection Files/Assets/Characters/Players/Foxy/Sprites/run/player-run-4.png" id="10_roy6y"]
+[ext_resource type="Texture2D" uid="uid://dt2t7bhqsno75" path="res://Sunny Land Collection Files/Assets/Characters/Players/Foxy/Sprites/run/player-run-5.png" id="11_u5tep"]
+[ext_resource type="Texture2D" uid="uid://bbjo50wptpp3o" path="res://Sunny Land Collection Files/Assets/Characters/Players/Foxy/Sprites/run/player-run-6.png" id="12_ps8ct"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l2ndj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7uipr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5wa8t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_p7tob")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dm7nj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3mea3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_7v5gs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_8sa4y")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_3nb2p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_d7xyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_evw08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_roy6y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_u5tep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ps8ct")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+position = Vector2(-10, -5)
+script = ExtResource("1_p7tob")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_l2ndj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, -5)
+sprite_frames = SubResource("SpriteFrames_7uipr")
+animation = &"run"
+frame = 2
+frame_progress = 0.19834368
