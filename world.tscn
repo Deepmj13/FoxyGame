@@ -1,6 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://ckavqb25bdaul"]
+[gd_scene load_steps=6 format=3 uid="uid://ckavqb25bdaul"]
 
 [ext_resource type="PackedScene" uid="uid://dn7k0gktehxq8" path="res://Player/Player.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://cv2bpyiuf8dv1" path="res://bg.gd" id="1_tlwt5"]
+[ext_resource type="Texture2D" uid="uid://d05c5fsvx2sew" path="res://sunny-land/assets/environment/back.png" id="2_aqk2v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f3sb7"]
 size = Vector2(1133, 197)
@@ -9,6 +11,18 @@ size = Vector2(1133, 197)
 size = Vector2(168.5, 143)
 
 [node name="World" type="Node2D"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+script = ExtResource("1_tlwt5")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(1.5, 0.7)
+motion_mirroring = Vector2(1150, 0)
+
+[node name="Back" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(576, 326.49994)
+scale = Vector2(2.9947917, 2.7208333)
+texture = ExtResource("2_aqk2v")
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("1_f3sb7")]
 position = Vector2(401, 332)
